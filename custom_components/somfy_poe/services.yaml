@@ -1,0 +1,228 @@
+set_endlimits:
+  name: Set end limits
+  description: Set the end limits for the motor.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+      example: cover.living_room
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+    endlimit:
+      description: Which endlimit to set (up or down).
+      example: up
+    mode:
+      description: Mode to use when setting endlimit (e.g. atcurrentposition).
+      example: atcurrentposition
+    wink:
+      description: Whether to blink the LED as confirmation.
+      example: false
+
+set_speeds:
+  name: Set speeds
+  description: Set speed parameters for the motor.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+    up:
+      description: Speed for up direction (integer).
+      example: 10
+    down:
+      description: Speed for down direction (integer).
+      example: 10
+    slow:
+      description: Slow mode speed (integer).
+      example: 5
+
+set_ramps:
+  name: Set ramps
+  description: Configure ramp/softstart/softstop timings.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+    softstartup:
+      description: Soft startup time for up movement (integer).
+    softstartdown:
+      description: Soft startup time for down movement (integer).
+    softstopup:
+      description: Soft stop time for up movement (integer).
+    softstopdown:
+      description: Soft stop time for down movement (integer).
+
+set_name:
+  name: Set name
+  description: Set the motor's name.
+  fields:
+    name:
+      description: New name for the motor.
+      example: Living Room Blind
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+
+set_led:
+  name: Set LED
+  description: Enable or disable the motor's LED.
+  fields:
+    state:
+      description: True to enable, False to disable.
+      example: true
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+
+factory_reset:
+  name: Factory reset
+  description: Reset motor settings to factory defaults.
+  fields:
+    value:
+      description: What to reset (all or specific subset).
+      example: all
+    wink:
+      description: Whether to blink the LED as confirmation.
+      example: false
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+
+endlimit_reset:
+  name: Endlimit reset
+  description: Reset a specific endlimit to current position.
+  fields:
+    endlimit:
+      description: Which endlimit to reset (up or down).
+      example: up
+    wink:
+      description: Whether to blink the LED as confirmation.
+      example: false
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+
+set_position:
+  name: Set position
+  description: Move the motor to an absolute position.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+    position:
+      description: Position percentage (0-100).
+      example: 50
+
+start_move:
+  name: Start move
+  description: Start moving up or down (continuous move).
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+    direction:
+      description: Direction to move ('up' or 'down').
+      example: up
+
+stop_move:
+  name: Stop move
+  description: Stop the motor movement.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+
+wink:
+  name: Wink
+  description: Make the motor's LED blink briefly.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+
+move_relative:
+  name: Move relative
+  description: Move the motor for a specific duration.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+    direction:
+      description: Direction to move ('up' or 'down').
+      example: up
+    duration:
+      description: Duration to move in milliseconds.
+      example: 1000
+
+set_direction:
+  name: Set direction
+  description: Set the motor's rotation direction.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+    value:
+      description: New direction ('standard' or 'reversed').
+      example: standard
+    wink:
+      description: Whether to blink the LED as confirmation.
+      example: false
+
+set_group:
+  name: Set group
+  description: Assign the motor to a group.
+  fields:
+    entity_id:
+      description: Target entity ID or list of entity IDs.
+    device_id:
+      description: Target device ID or list of device IDs.
+    ip:
+      description: Target device IP address.
+    entry_id:
+      description: Target config entry ID.
+    index:
+      description: Group index (integer).
+    name:
+      description: Group name.

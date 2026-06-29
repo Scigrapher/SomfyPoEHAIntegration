@@ -1,0 +1,17 @@
+{
+  "domain": "somfy_poe",
+  "name": "Somfy PoE",
+  "version": "0.1.0",
+  "documentation": "https://example.org/somfy_poe",
+  "requirements": [],
+  "dependencies": [],
+  "zeroconf": [
+    {
+      "type": "_somfy._udp.local.",
+      "name": "Synergy Service*"
+    }
+  ],
+  "codeowners": ["@scigrapher"],
+  "config_flow": true,
+  "iot_class": "local_polling"
+}

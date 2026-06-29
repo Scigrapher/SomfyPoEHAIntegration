@@ -1,0 +1,118 @@
+{
+  "components": {
+    "somfy_poe": {
+      "title": "Somfy PoE",
+      "config": {
+        "step": {
+          "user": {
+            "title": "Configure Somfy PoE Motor",
+            "data": {
+              "ip": "IP address (e.g. 192.168.1.100:443)",
+              "pin": "PIN / code"
+            }
+          },
+          "zeroconf_confirm": {
+            "title": "Add Discovered Somfy PoE Device",
+            "description": "Discovered Somfy device at {ip}. Enter the device PIN to complete setup.",
+            "data": {
+              "pin": "PIN / code"
+            }
+          }
+        },
+        "abort": {
+          "not_somfy_service": "Discovered service does not match a supported Somfy Synergy device.",
+          "no_ip_address": "Could not determine the device IP address from Zeroconf data.",
+          "no_ssl_on_443": "Discovered device is not serving SSL on port 443."
+        }
+      },
+      "options": {
+        "step": {
+          "init": {
+            "title": "Somfy PoE options",
+            "data": {
+              "scan_interval": "Polling interval (seconds)",
+              "speed_up": "Speed up",
+              "speed_down": "Speed down",
+              "speed_slow": "Speed slow",
+              "ramp_softstartup": "Ramp soft start up",
+              "ramp_softstartdown": "Ramp soft start down",
+              "ramp_softstopup": "Ramp soft stop up",
+              "ramp_softstopdown": "Ramp soft stop down",
+              "led_state": "LED state"
+            }
+          }
+        },
+        "error": {
+          "speeds_incomplete": "Set all three speed values (up, down, slow) or leave all blank.",
+          "ramps_incomplete": "Set all four ramp values or leave all blank."
+        }
+      },
+      "entity": {
+        "cover": {
+          "somfy_cover": {
+            "name": "Somfy Cover"
+          }
+        },
+        "sensor": {
+          "position": {"name": "Position"},
+          "firmware": {"name": "Firmware"},
+          "endlimits": {"name": "End Limits"},
+          "ipv4": {"name": "IP Address"},
+          "diagnostics": {"name": "Diagnostics"}
+        },
+        "switch": {
+          "led_state": {"name": "LED State"}
+        },
+        "number": {
+          "speed_up": {"name": "Speed Up"},
+          "speed_down": {"name": "Speed Down"},
+          "speed_slow": {"name": "Speed Slow"}
+        },
+        "select": {
+          "ramp_softstartup": {"name": "Ramp Soft Start Up"},
+          "ramp_softstartdown": {"name": "Ramp Soft Start Down"},
+          "ramp_softstopup": {"name": "Ramp Soft Stop Up"},
+          "ramp_softstopdown": {"name": "Ramp Soft Stop Down"}
+        }
+      },
+      "services": {
+        "set_endlimits": {
+          "name": "Set End Limits",
+          "description": "Set the motor end limits and mode.",
+          "fields": {
+            "endlimit": {"name": "End Limit (up/down)"},
+            "mode": {"name": "Mode"},
+            "wink": {"name": "Wink"}
+          }
+        },
+        "set_speeds": {
+          "name": "Set Speeds",
+          "description": "Configure motor speeds (up/down/slow).",
+          "fields": {
+            "up": {"name": "Up speed"},
+            "down": {"name": "Down speed"},
+            "slow": {"name": "Slow speed"}
+          }
+        },
+        "set_ramps": {
+          "name": "Set Ramps",
+          "description": "Configure soft start/stop ramp settings.",
+          "fields": {
+            "softstartup": {"name": "Soft start up"},
+            "softstartdown": {"name": "Soft start down"},
+            "softstopup": {"name": "Soft stop up"},
+            "softstopdown": {"name": "Soft stop down"}
+          }
+        },
+        "set_name": {"name": "Set Motor Name", "description": "Rename the motor."},
+        "set_led": {"name": "Set LED", "description": "Enable or disable the motor LED."},
+        "factory_reset": {"name": "Factory Reset", "description": "Reset the motor to factory defaults."},
+        "endlimit_reset": {"name": "End Limit Reset", "description": "Reset an end limit to the current position."},
+        "set_position": {"name": "Set Position", "description": "Move the motor to a specific position (0-100).", "fields": {"position": {"name": "Position (%)"}}},
+        "start_move": {"name": "Start Move", "description": "Begin continuous movement in a direction until stopped.", "fields": {"direction": {"name": "Direction (up/down)"}}},
+        "stop_move": {"name": "Stop Move", "description": "Stop continuous movement."}
+      }
+    }
+  }
+}
+

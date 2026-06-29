@@ -1,0 +1,16 @@
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local development artifacts and temporary captures
+capture-min.json
+*.har
+.continue/
+.vscode/
+
+# Virtual environments
+venv/
+ENV/
+env/
